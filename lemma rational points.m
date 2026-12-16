@@ -7,7 +7,7 @@ load "Common.m";
 function HasPrimitiveCongObstruction(G)
     m:=#BaseRing(G);
     S:=[];
-    for d in Divisors(level eq 1 select 1 else &*PrimeDivisors(m)) do;
+    for d in Divisors(m eq 1 select 1 else &*PrimeDivisors(m)) do;
         if d eq 1 or d eq m then continue; end if;
         pi:=hom<GL(2,Integers(m))->GL(2,Integers(d))|[GL(2,Integers(d))!GL(2,Integers(m)).i:i in [1..#Generators(GL(2,Integers(m)))]]>;
         Gd:=pi(G); 
