@@ -63,7 +63,7 @@ for label in ["50a1","50a2","50a3","50a4"] do;
   
  
   level:=#BaseRing(Gd30);
-    for divisor in Divisors(m eq 1 select 1 else &*PrimeDivisors(level)) do;
+    for divisor in Divisors(level eq 1 select 1 else &*PrimeDivisors(level)) do;
         if divisor eq 1 then continue; end if;
         
     pi:=hom<GL(2,Integers(level))->GL(2,Integers(divisor))|[GL(2,Integers(divisor))!GL(2,Integers(level)).i:i in [1..#Generators(GL(2,Integers(level)))]]>;
