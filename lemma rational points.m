@@ -17,31 +17,38 @@ end function;
 
 D:=CremonaDatabase();
 
-pi15:=hom<GL(2,Integers(120))->GL(2,Integers(15))|[GL(2,Integers(15))!GL(2,Integers(120)).i:i in [1..#Generators(GL(2,Integers(120)))]]>;
 pi30:=hom<GL(2,Integers(120))->GL(2,Integers(30))|[GL(2,Integers(30))!GL(2,Integers(120)).i:i in [1..#Generators(GL(2,Integers(120)))]]>;
 
 
 
-// testing coarse curves
+// testing coarse images
 
 for label in ["50a1","50a2","50a3","50a4"] do;
     E:=EllipticCurve(D, label);
     G:=FindOpenImage(E);
-    G15:=pi15(G); assert #LowIndexSubgroups(G15,2) eq 4;
+    
     G30:=pi30(G); assert #LowIndexSubgroups(G30,2) eq 8;
-    S:={g:g in Generators(G15)};
-    S:=S join {-Identity(GL(2,Integers(15)))};
-    G15coarse:=sub<GL(2,Integers(15))|[g:g in S]>;
-    if HasPrimitiveCongObstruction(G15coarse) eq true then;label;end if;
+   
     S:={g:g in Generators(G30)}; 
     S:=S join {-Identity(GL(2,Integers(30)))};
     G30coarse:=sub<GL(2,Integers(30))|[g:g in S]>;
-    if HasPrimitiveCongObstruction(G30coarse)eq true then ;label;end if;
+    level:=#BaseRing(G30coarse);
+    for d in Divisors(Squarefree(level)) do;
+        if d eq 1 then continue; end if;
+        
+    pi:=hom<GL(2,Integers(level))->GL(2,Integers(d))|[GL(2,Integers(d))!GL(2,Integers(level)).i:i in [1..#Generators(GL(2,Integers(level)))]]>;
+     Gd:=pi(G30coarse);
+     if HasPrimitiveCongObstruction(Gd) eq true then 
+         label;
+         d;
+     end if;
+ 
+ end for;
     
 end for;
 
 for label in ["50a1","50a2","50a3","50a4"] do;
- label;
+ 
  E:=EllipticCurve(D, label);
 
 
@@ -49,22 +56,25 @@ for label in ["50a1","50a2","50a3","50a4"] do;
  
   Ed:=QuadraticTwist(E,d);
   Gd:=FindOpenImage(Ed);
-  Gd15:=pi15(Gd);
+  
   Gd30:=pi30(Gd);
-  if HasPrimitiveCongObstruction(Gd15) eq true then 
-     CremonaReference(Ed);
-  end if;
+  
  
-  if HasPrimitiveCongObstruction(Gd30) eq true then
-     CremonaReference(Ed);
-  end if;
+  level:=#BaseRing(Gd30);
+    for divisor in Divisors(Squarefree(level)) do;
+        if divisor eq 1 then continue; end if;
+        
+    pi:=hom<GL(2,Integers(level))->GL(2,Integers(divisor))|[GL(2,Integers(divisor))!GL(2,Integers(level)).i:i in [1..#Generators(GL(2,Integers(level)))]]>;
+     Gd:=pi(Gd30);
+     if HasPrimitiveCongObstruction(Gd) eq true then label;CremonaReference(Ed);divisor;d;end if;
  
+ end for;
  
   end for;
   print ".........";
  end for;
-
- /* 50a1
+/* The twists that have primitive congruence obstruction modulo level 15 and 30 are noted below. The twists that have primitive congruence obstruction modulo 6 and 10 are already accounted as points of genus 0 modular curves.
+ 50a1
 450d3
 14400dy3
 .........
@@ -80,5 +90,11 @@ for label in ["50a1","50a2","50a3","50a4"] do;
 450d2
 14400dy2
 .........*/
+ 
+ 
+   
+ 
+ 
+  
  
 
