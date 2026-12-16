@@ -7,7 +7,7 @@ load "Common.m";
 function HasPrimitiveCongObstruction(G)
     m:=#BaseRing(G);
     S:=[];
-    for d in Divisors(m eq 1 select 1 else &*PrimeDivisors(m)) do;
+    for d in Divisors(level eq 1 select 1 else &*PrimeDivisors(m)) do;
         if d eq 1 or d eq m then continue; end if;
         pi:=hom<GL(2,Integers(m))->GL(2,Integers(d))|[GL(2,Integers(d))!GL(2,Integers(m)).i:i in [1..#Generators(GL(2,Integers(m)))]]>;
         Gd:=pi(G); 
@@ -35,7 +35,7 @@ for label in ["50a1","50a2","50a3","50a4"] do;
     S:=S join {-Identity(GL(2,Integers(30)))};
     G30coarse:=sub<GL(2,Integers(30))|[g:g in S]>;
     level:=#BaseRing(G30coarse);
-    for d in Divisors(m eq 1 select 1 else &*PrimeDivisors(level)) do;
+    for d in Divisors(level eq 1 select 1 else &*PrimeDivisors(level)) do;
         if d eq 1 then continue; end if;
         
     pi:=hom<GL(2,Integers(level))->GL(2,Integers(d))|[GL(2,Integers(d))!GL(2,Integers(level)).i:i in [1..#Generators(GL(2,Integers(level)))]]>;
