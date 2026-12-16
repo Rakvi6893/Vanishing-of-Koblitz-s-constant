@@ -1,5 +1,7 @@
 ChangeDirectory("/Users/Jacob/OpenImage-master"); // Change this line as needed.
 load "main/FindOpenImage.m";
+
+ChangeDirectory("/Users/Jacob/"); // Change this line as needed.
 load "Common.m";
 
 function HasPrimitiveCongObstruction(G)
