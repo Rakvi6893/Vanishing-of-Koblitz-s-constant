@@ -21,7 +21,7 @@ pi:=hom<GL(2,Integers(level*7))->GL(2,Integers(group[2]))|[GL(2,Integers(group[2
  print ".........";
  end for;
  
-// curves that have mod 15 or mod 30 obstruction do not admit obstruction modulo any other level
+// curves that have primitive mod 15 or mod 30 obstruction do not admit primitive obstruction modulo any other level
 
 
 gp1:=sub<GL(2,Integers(6))|[[2, 5, 3, 4], [5, 1, 0, 5]]>;//"6.8.0-3.a.1.1"
