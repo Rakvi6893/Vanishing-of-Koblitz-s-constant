@@ -5,7 +5,7 @@ load "Common.m";
 function HasPrimitiveCongObstruction(G)
     m:=#BaseRing(G);
     S:=[];
-    for d in Divisors(Squarefree(m)) do;
+    for d in Divisors(m eq 1 select 1 else &*PrimeDivisors(m)) do;
         if d eq 1 or d eq m then continue; end if;
         pi:=hom<GL(2,Integers(m))->GL(2,Integers(d))|[GL(2,Integers(d))!GL(2,Integers(m)).i:i in [1..#Generators(GL(2,Integers(m)))]]>;
         Gd:=pi(G); 
@@ -22,7 +22,7 @@ label;
 E:=EllipticCurve(D, label);
 G:=FindOpenImage(E);
 level:=#BaseRing(G);
-for d in Divisors(Squarefree(level)) do;
+for d in Divisors(level eq 1 select 1 else &*PrimeDivisors(level)) do;
     if d eq 1 then continue; end if;
     d;
 pi:=hom<GL(2,Integers(level))->GL(2,Integers(d))|[GL(2,Integers(d))!GL(2,Integers(level)).i:i in [1..#Generators(GL(2,Integers(level)))]]>;
