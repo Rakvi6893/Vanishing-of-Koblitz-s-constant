@@ -40,10 +40,9 @@ Allowed[7] := [label : label in Allowed[7] |
     label notin {"7Ns.2.1","7Ns.3.1"}];
 assert Sort(Allowed[7]) eq Sort(["7Nn","7Ns"]);
 
-// The following four product curves are the ones whose rational-point
-// results are imported from the cited papers.  We construct the groups
-// here and print their coarse genera as a consistency check; this file
-// does not re-prove the cited rational-point determinations.
+// The following list records the four image pairs whose rational point
+// results are imported from the cited papers. This file does not construct
+// their modular curves or re-prove those rational point determinations.
 ExternalCurves := [
     ["3Nn","7Ns"],
     ["3Ns","7Ns"],
